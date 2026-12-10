@@ -11,5 +11,7 @@ install_apps() {
     spotify \
     deluge \
     obsidian \
-    thunderbird
+    thunderbird \ 
+    docker \ 
+    extension-manager
 }
