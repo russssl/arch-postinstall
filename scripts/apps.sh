@@ -1,7 +1,7 @@
 #!/bin/bash
 
 install_apps() {
-  pkg mpv extension-manager
+  pkg mpv
   aur_pkg cursor-bin \
     helium-browser-bin \
     google-chrome \
@@ -11,7 +11,5 @@ install_apps() {
     spotify \
     deluge \
     obsidian \
-    thunderbird \ 
-    docker \ 
-    extension-manager
+    thunderbird
 }

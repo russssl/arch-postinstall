@@ -103,11 +103,12 @@ install_paru() {
   fi
 
   if ! command -v paru >/dev/null; then
+    local build_dir
     pkg git base-devel
-    run_with_retries git clone https://aur.archlinux.org/paru.git /tmp/paru
-    (cd /tmp/paru && run_with_retries makepkg -si --noconfirm)
-  else
-    echo "Paru already installed"
+    build_dir="$(mktemp -d)"
+    run_with_retries git clone https://aur.archlinux.org/paru.git "${build_dir}/paru"
+    (cd "${build_dir}/paru" && run_with_retries makepkg -si --noconfirm)
+    rm -rf "${build_dir}"
   fi
 }
 
@@ -164,7 +165,8 @@ install_tailscale() {
   fi
 
   if [[ -n "${auth_key}" ]]; then
-    run_cmd sudo tailscale up --authkey "${auth_key}" --accept-routes
+    # Pass via env so the key isn't visible in `ps`
+    run_cmd sudo env TS_AUTHKEY="${auth_key}" tailscale up --accept-routes
   else
     run_cmd sudo tailscale up --accept-routes
   fi

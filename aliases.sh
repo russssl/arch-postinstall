@@ -1,10 +1,10 @@
 
 alias b='bun dev'
-alias cleanup='sudo pacman -Rns $(pacman -Qdtq)'
+alias cleanup='pacman -Qdtq | sudo pacman -Rns - 2>/dev/null || echo "No orphans"'
 alias conf='vim ~/.bashrc'
 alias dcdown='docker-compose -f docker-compose.dev.yml down'
 alias dcup='docker-compose -f docker-compose.dev.yml up -d'
-alias drestart='dcdown -v && dcup && cd backups/'
+alias drestart='dcdown -v && dcup'
 alias ga='git add .'
 alias gc='git commit'
 alias gpl='git pull'
